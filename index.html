@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Notes App</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ===== Sticky Header ===== -->
+  <header class="app-header">
+    <div class="header-inner">
+
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&#9998;</span>
+        <h1>Notes App</h1>
+      </div>
+
+      <div class="header-actions">
+
+        <!-- Search -->
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search notes... (Ctrl+F)"
+            aria-label="Search notes"
+          />
+        </div>
+
+        <button
+          id="themeToggle"
+          class="icon-btn"
+          title="Toggle dark mode"
+          aria-label="Toggle dark mode"
+        >
+          <span id="themeIcon">&#9789;</span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ===== Note Editor ===== -->
+    <section class="editor-card" aria-label="Note editor">
+
+      <div class="editor-head">
+        <h2 id="editorTitle">New note</h2>
+        <span class="autosave-pill" id="autosavePill">Saved</span>
+      </div>
+
+      <input
+        type="text"
+        id="noteTitleInput"
+        class="title-input"
+        placeholder="Note title"
+        maxlength="80"
+      />
+
+      <textarea
+        id="noteContentInput"
+        class="content-input"
+        placeholder="Write your note here... (Ctrl+S to save)"
+        rows="6"
+      ></textarea>
+
+      <div class="editor-footer">
+
+        <span class="char-counter" id="charCounter">
+          0 characters
+        </span>
+
+        <div class="editor-buttons">
+          <button id="addNoteBtn" class="btn btn-primary">
+            Add Note
+          </button>
+
+          <button
+            id="updateNoteBtn"
+            class="btn btn-primary"
+            hidden
+          >
+            Update Note
+          </button>
+
+          <button
+            id="deleteNoteBtn"
+            class="btn btn-danger-outline"
+            hidden
+          >
+            Delete Note
+          </button>
+
+          <button
+            id="cancelEditBtn"
+            class="btn btn-ghost"
+            hidden
+          >
+            Cancel
+          </button>
+
+          <button
+            id="clearAllBtn"
+            class="btn btn-danger"
+          >
+            Clear All
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== Filters ===== -->
+    <section class="filter-bar" aria-label="Filter notes">
+
+      <div class="filter-tabs" role="tablist">
+        <button
+          class="filter-tab active"
+          data-filter="all"
+          role="tab"
+          aria-selected="true"
+        >
+          All
+        </button>
+
+        <button
+          class="filter-tab"
+          data-filter="pinned"
+          role="tab"
+          aria-selected="false"
+        >
+          Pinned
+        </button>
+
+        <button
+          class="filter-tab"
+          data-filter="favorites"
+          role="tab"
+          aria-selected="false"
+        >
+          Favorites
+        </button>
+      </div>
+
+      <span class="notes-count" id="notesCount">
+        0 notes
+      </span>
+
+    </section>
+
+    <!-- ===== Notes Grid ===== -->
+    <section
+      class="notes-grid"
+      id="notesGrid"
+      aria-live="polite"
+    >
+      <!-- Note cards injected here by JS -->
+    </section>
+
+    <!-- ===== Empty State ===== -->
+    <div class="empty-state" id="emptyState" hidden>
+
+      <div class="empty-illustration" aria-hidden="true">
+        &#128220;
+      </div>
+
+      <h3>No notes yet</h3>
+
+      <p>
+        Write something above and hit
+        <strong>Add Note</strong>
+        to get started.
+      </p>
+
+    </div>
+
+  </main>
+
+  <!-- ===== Confirm Delete Modal ===== -->
+  <div class="modal-overlay" id="confirmModal" hidden>
+
+    <div
+      class="modal-box"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+
+      <h3 id="modalTitle">
+        Delete this note?
+      </h3>
+
+      <p id="modalMessage">
+        This action can't be undone.
+      </p>
+
+      <div class="modal-actions">
+
+        <button
+          id="modalCancelBtn"
+          class="btn btn-ghost"
+        >
+          Cancel
+        </button>
+
+        <button
+          id="modalConfirmBtn"
+          class="btn btn-danger"
+        >
+          Delete
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
